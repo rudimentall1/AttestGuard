@@ -45,3 +45,11 @@ Indexes are cached outside the repository. No source changes are made by the too
 - Solidity contracts are not scanned. JavaScript field-leak coverage is partial and limited by the upstream indexer/model.
 
 This is not a security audit. It does not check authorization correctness, cryptography, dependency CVEs, secrets, or runtime behavior. It does not replace the repository's existing tests, threat-model review, dependency review, or live evidence requirements.
+
+## Initial scan baseline — 2026-11-28
+
+The first completed scan is [Architecture Audit run #46113428275](https://github.com/rudimentall1/AttestGuard/actions/runs/46113428275) against source head `c05de5b3b2f66c3c6cfd978767833f07362a4446`. The analyzer returned exit code `1` with **2 diagnostics** (1 module-cycle, 1 wide-directory). This is a review baseline, not a list of confirmed defects.
+
+The cycle is between two modules under `offchain-agent::proof`. Review the proof module dependency direction without changing cryptographic verification semantics. `offchain-agent/src/` is wide (22 entries). Solidity contracts were not scanned.
+
+The JSON report and indexer stderr are available in [artifact 15251080571](https://github.com/rudimentall1/AttestGuard/actions/runs/46113428275/artifacts/15251080571), retained for 14 days. No application source was changed and no diagnostic was suppressed. Keep this as a dated snapshot rather than a claim about later commits.
