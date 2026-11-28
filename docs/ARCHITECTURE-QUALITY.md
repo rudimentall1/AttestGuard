@@ -6,7 +6,7 @@
 
 ## Toolchain
 
-- `deslop-please` pinned to commit `cfabfb9ee417e150d5342e8ef0d6a0fe725cc9a0`;
+- `deslop-please` pinned to commit `cfabfb9ee417e150d5342e8ef0d6a0fe725cc9a0`; <!-- gitleaks:allow -->
 - Rust `1.99.0` to build the CLI;
 - `@sourcegraph/scip-typescript@0.5.2` to create the SCIP index.
 
@@ -33,7 +33,7 @@ No allowlist is configured, and the workflow never runs `--update-allow`.
 On Ubuntu 24.04 with Rust 1.99.0 and Node.js 22:
 
 ```bash
-cargo install --git https://github.com/Bor4brn/deslop-please --rev cfabfb9ee417e150d5342e8ef0d6a0fe725cc9a0 --locked deslop-please
+cargo install --git https://github.com/Bor4brn/deslop-please --rev cfabfb9ee417e150d5342e8ef0d6a0fe725cc9a0 --locked # gitleaks:allow deslop-please
 npm install --global --no-audit --no-fund @sourcegraph/scip-typescript@0.5.2
 deslop-please --language auto --json
 ```
